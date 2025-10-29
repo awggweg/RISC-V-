@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>诊断页面</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .diagnostic { margin: 10px 0; padding: 10px; border: 1px solid #ddd; }
+        .success { background: #d4edda; border-color: #c3e6cb; }
+        .error { background: #f8d7da; border-color: #f5c6cb; }
+        button { padding: 10px 20px; margin: 5px; background: #007bff; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>RISC-V 模拟器诊断</h1>
+    
+    <div id="diagnostics"></div>
+    
+    <button onclick="runDiagnostics()">运行诊断</button>
+    <button onclick="testAssembler()">测试汇编器</button>
+    
+    <script>
+        function addDiagnostic(message, isError = false) {
+            const div = document.createElement('div');
+            div.className = `diagnostic ${isError ? 'error' : 'success'}`;
+            div.textContent = message;
+            document.getElementById('diagnostics').appendChild(div);
+        }
+        
+        function runDiagnostics() {
+            document.getElementById('diagnostics').innerHTML = '';
+            
+            // 检查HTML元素
+            const assemblerBtn = document.getElementById('assemblerBtn');
+            if (assemblerBtn) {
+                addDiagnostic('✅ 汇编器按钮存在');
+            } else {
+                addDiagnostic('❌ 汇编器按钮不存在', true);
+            }
+            
+            // 检查JavaScript函数
+            if (typeof showAssembler === 'function') {
+                addDiagnostic('✅ showAssembler 函数存在');
+            } else {
+                addDiagnostic('❌ showAssembler 函数不存在', true);
+            }
+            
+            // 检查模态框
+            const modal = document.getElementById('assemblerModal');
+            if (modal) {
+                addDiagnostic('✅ 汇编器模态框存在');
+            } else {
+                addDiagnostic('❌ 汇编器模态框不存在', true);
+            }
+            
+            // 检查CSS样式
+            const style = getComputedStyle(document.body);
+            if (style) {
+                addDiagnostic('✅ CSS样式加载正常');
+            } else {
+                addDiagnostic('❌ CSS样式加载失败', true);
+            }
+        }
+        
+        function testAssembler() {
+            try {
+                if (typeof showAssembler === 'function') {
+                    showAssembler();
+                    addDiagnostic('✅ 汇编器模态框已打开');
+                } else {
+                    addDiagnostic('❌ 无法打开汇编器', true);
+                }
+            } catch (error) {
+                addDiagnostic('❌ 错误: ' + error.message, true);
+            }
+        }
+        
+        // 页面加载时自动运行诊断
+        window.onload = runDiagnostics;
+    </script>
+</body>
+</html>

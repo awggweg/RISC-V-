@@ -1,0 +1,29 @@
+# 构建文件
+build/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+Makefile
+*.cmake
+
+# 编译输出
+bin/*.exe
+bin/*.o
+bin/*.elf
+bin/*.bin
+!bin/test.s
+
+# IDE文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 日志文件
+*.log
+

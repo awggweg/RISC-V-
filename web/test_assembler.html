@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>汇编器测试</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; }
+        button { padding: 10px 20px; margin: 5px; background: #007bff; color: white; border: none; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        #result { background: #f8f9fa; padding: 10px; margin: 10px 0; border: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+    <h1>RISC-V 汇编器测试</h1>
+    
+    <div class="test-section">
+        <h2>测试汇编器按钮</h2>
+        <button onclick="testShowAssembler()">测试显示汇编器</button>
+        <button onclick="testAssembleAPI()">测试汇编API</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function testShowAssembler() {
+            const result = document.getElementById('result');
+            try {
+                if (typeof showAssembler === 'function') {
+                    result.innerHTML = '✅ showAssembler 函数存在';
+                    showAssembler();
+                } else {
+                    result.innerHTML = '❌ showAssembler 函数不存在';
+                }
+            } catch (error) {
+                result.innerHTML = '❌ 错误: ' + error.message;
+            }
+        }
+
+        async function testAssembleAPI() {
+            const result = document.getElementById('result');
+            try {
+                const response = await fetch('/api/assemble', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code: 'li x1, 10\necall' })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    result.innerHTML = '✅ 汇编API正常: ' + JSON.stringify(data);
+                } else {
+                    result.innerHTML = '❌ 汇编API错误: ' + response.status;
+                }
+            } catch (error) {
+                result.innerHTML = '❌ 网络错误: ' + error.message;
+            }
+        }
+    </script>
+</body>
+</html>

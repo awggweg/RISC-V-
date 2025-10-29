@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RISC-V 模拟器</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 RISC-V 模拟器</h1>
+            <p>32位指令集模拟器 - Web界面</p>
+        </header>
+
+        <div class="main-content">
+            <!-- 左侧：文件上传和寄存器 -->
+            <div class="left-panel">
+                <div class="section">
+                    <h2>📁 加载程序</h2>
+                    <label for="fileInput" class="file-label">选择RISC-V程序文件</label>
+                    <input type="file" id="fileInput" accept=".bin" title="选择RISC-V二进制程序文件" aria-label="选择RISC-V程序文件">
+                    <button id="loadBtn" onclick="loadProgram()" title="加载选中的程序文件" aria-label="加载程序文件">加载程序</button>
+                    <div id="fileInfo" class="info"></div>
+                </div>
+
+                <div class="section">
+                    <h2>🔧 汇编器</h2>
+                    <div class="assembler-controls">
+                        <button onclick="showAssembler()" id="assemblerBtn">📝 打开汇编器</button>
+                        <button onclick="assembleCode()" id="assembleBtn" disabled>⚙️ 汇编代码</button>
+                    </div>
+                    <div id="assemblerInfo" class="info"></div>
+                </div>
+
+                <div class="section">
+                    <h2>⚙️ 控制</h2>
+                    <div class="controls">
+                        <button id="runBtn" onclick="runProgram()" disabled title="连续运行程序" aria-label="连续运行程序">▶ 运行</button>
+                        <button id="stepBtn" onclick="stepProgram()" disabled title="单步执行程序" aria-label="单步执行程序">⏭ 单步</button>
+                        <button id="resetBtn" onclick="resetProgram()" disabled title="重置程序状态" aria-label="重置程序状态">⟳ 重置</button>
+                    </div>
+                    <div class="speed-control">
+                        <label for="speedSlider">速度: <span id="speedValue">50</span>ms</label>
+                        <input type="range" id="speedSlider" min="1" max="200" value="50" oninput="updateSpeed()" 
+                               title="调整程序执行速度" aria-label="调整程序执行速度">
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>📊 状态</h2>
+                    <div class="status-info">
+                        <div><strong>PC:</strong> <span id="pcValue">0x00000000</span></div>
+                        <div><strong>指令:</strong> <span id="instructionValue">0x00000000</span></div>
+                        <div><strong>状态:</strong> <span id="statusValue">就绪</span></div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>📝 寄存器</h2>
+                    <div class="register-grid" id="registerGrid"></div>
+                </div>
+            </div>
+
+            <!-- 右侧：内存和指令历史 -->
+            <div class="right-panel">
+                <div class="section">
+                    <h2>💾 内存</h2>
+                    <div class="memory-container" id="memoryContainer"></div>
+                </div>
+
+                <div class="section">
+                    <h2>📜 指令历史</h2>
+                    <div class="history-container" id="historyContainer"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 汇编器模态框 -->
+    <div id="assemblerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🔧 RISC-V 汇编器</h2>
+                <span class="close" onclick="hideAssembler()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="assembler-section">
+                    <h3>📝 汇编代码</h3>
+                    <textarea id="assemblyCode" placeholder="输入RISC-V汇编代码...&#10;&#10;示例：&#10;.section .text&#10;.globl _start&#10;_start:&#10;    li x1, 10&#10;    li x2, 20&#10;    add x3, x1, x2&#10;    ecall"></textarea>
+                </div>
+                <div class="assembler-section">
+                    <h3>⚙️ 操作</h3>
+                    <div class="assembler-buttons">
+                        <button onclick="assembleCode()" id="assembleBtn2">⚙️ 汇编代码</button>
+                        <button onclick="loadExample()" id="exampleBtn">📋 加载示例</button>
+                        <button onclick="clearCode()" id="clearBtn">🗑️ 清空</button>
+                    </div>
+                </div>
+                <div class="assembler-section">
+                    <h3>📊 汇编结果</h3>
+                    <div id="assemblyResult" class="assembly-result"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
